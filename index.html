@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="王胤淇 Yinqi Wang | 北京航空航天大学经济管理学院，研究校园出行与机场运行仿真。">
+  <title>王胤淇 · Yinqi Wang</title>
+  <script>
+    const language = new URLSearchParams(location.search).get('lang');
+    if (language === 'en' || (!language && !navigator.language.startsWith('zh'))) {
+      document.documentElement.lang = 'en';
+      document.title = 'Yinqi Wang · 王胤淇';
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><span aria-hidden="true">✳︎</span>megrez-alioth</div>
+    <nav aria-label="语言 / Language">
+      <a href="?lang=zh" lang="zh-CN" hreflang="zh-CN">中文</a>
+      <a href="?lang=en" lang="en" hreflang="en">EN</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="intro">
+        <h1><span lang="zh-CN">王胤淇</span><span lang="en">Yinqi Wang</span></h1>
+        <div class="zh">
+          <p class="affiliation">北京航空航天大学<span>经济管理学院硕士研究生</span></p>
+          <p>我用数据和仿真模型研究人们在校园里如何出行，以及航班延误如何在机场逐渐累积。</p>
+        </div>
+        <div class="en">
+          <p class="affiliation">Master’s student at Beihang University<br>School of Economics and Management</p>
+          <p>I use data and simulations to study how people move around campus and how flight delays build up at airports.</p>
+        </div>
+        <a class="profile" href="https://github.com/megrez-alioth">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+      <!-- Unsplash: https://images.unsplash.com/photo-1436491865332-7a61a109cc05 -->
+      <img class="wing" src="wing.webp" alt="" width="1170" height="777" fetchpriority="high">
+    </section>
+    <section class="work">
+      <h2><span class="zh">代表项目</span><span class="en">Selected work</span></h2>
+      <a class="project" href="https://github.com/megrez-alioth/tzb-airport-simulation">
+        <!-- Unsplash: https://images.unsplash.com/photo-1569154941061-e231b4725ef1 -->
+        <img src="apron.webp" width="400" height="267" alt="">
+        <div class="zh">
+          <h3>广州白云机场运行仿真</h3>
+          <p>用 Python 模拟航班运行，对照实际记录，分析一天中哪些时段最容易出现延误。</p>
+        </div>
+        <div class="en">
+          <h3>Flight delays at Guangzhou Baiyun Airport</h3>
+          <p>I compare simulated and recorded flights by hour to identify when delays peak. Built in Python.</p>
+        </div>
+        <span class="action"><span class="zh">查看代码</span><span class="en">View code</span> <span aria-hidden="true">↗</span></span>
+      </a>
+    </section>
+  </main>
+  <script>
+    document.querySelector('nav [lang="' + document.documentElement.lang + '"]').setAttribute('aria-current', 'page');
+  </script>
+</body>
+</html>
