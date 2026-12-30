@@ -16,7 +16,7 @@ if (en) {
   langLink.querySelector('span').textContent = '中文';
   langLink.hreflang = 'zh';
   langLink.setAttribute('aria-label', '切换至中文');
-  $('.cv').href = 'Yinqi-Wang-CV-en.pdf';
+  $('.cv').download = 'Yinqi-Wang-Resume-ZH.pdf';
   $$('[data-en]').forEach(el => el.setAttribute('aria-label',el.dataset.en));
   $$('img[data-alt]').forEach(el => el.alt = el.dataset.alt);
 }
