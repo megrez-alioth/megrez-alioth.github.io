@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>京沪航线燃油消耗与备降油优化 | 王胤淇</title>
+<meta name="description" content="王胤淇的京沪航线研究：用飞行记录分析油耗，估算备降油减载的节油与减排潜力，并用强对流天气情景检验燃油裕度。">
+<link rel="canonical" href="https://wangyinqi.cn/fuel/">
+<meta property="og:title" content="京沪航线燃油消耗与备降油优化 · Yinqi Wang">
+<meta property="og:description" content="飞机少带两吨备降油，实际能少烧多少？Aircraft fuel burn and diversion planning on the Beijing–Shanghai route.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://wangyinqi.cn/fuel/">
+<meta property="og:image" content="https://wangyinqi.cn/media/fuel.webp">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css?v=4">
+<link rel="stylesheet" href="case.css">
+<script>
+const choice = new URLSearchParams(location.search).get('lang');
+if(choice==='en'||(!choice&&!navigator.language.toLowerCase().startsWith('zh')))document.documentElement.lang='en';
+</script>
+<script src="case.js" defer></script>
+</head>
+<body>
+<header><div class="wrap navrow">
+<a href="../" class="brand"><svg aria-hidden="true" focusable="false" class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-set="icon icon-tabler icons-tabler-outline icon-tabler-asterisk" > <path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M12 12l8 -4.5" /> <path d="M12 12v9" /> <path d="M12 12l-8 -4.5" /> <path d="M12 12l8 4.5" /> <path d="M12 3v9" /> <path d="M12 12l-8 4.5" /> </svg>megrez-alioth</a>
+<nav><a href="#model"><span class="zh" lang="zh-CN">油耗建模</span><span class="en" lang="en">Fuel model</span></a><a href="#carbon"><span class="zh" lang="zh-CN">节油与减排</span><span class="en" lang="en">Emissions</span></a><a href="#weather"><span class="zh" lang="zh-CN">天气压力测试</span><span class="en" lang="en">Weather risk</span></a></nav>
+<div class="tools"><a class="lang" href="?lang=en" hreflang="en"><svg aria-hidden="true" focusable="false" class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-set="icon icon-tabler icons-tabler-outline icon-tabler-world" > <path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /> <path d="M3.6 9h16.8" /> <path d="M3.6 15h16.8" /> <path d="M11.5 3a17 17 0 0 0 0 18" /> <path d="M12.5 3a17 17 0 0 1 0 18" /> </svg><span class="zh" lang="zh-CN">EN</span><span class="en" lang="en">中文</span></a>
+<a class="cv" href="../#projects"><svg aria-hidden="true" focusable="false" class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-set="icon icon-tabler icons-tabler-outline icon-tabler-arrow-left" > <path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M5 12l14 0" /> <path d="M5 12l6 6" /> <path d="M5 12l6 -6" /> </svg><span class="zh" lang="zh-CN">全部项目</span><span class="en" lang="en">Projects</span></a></div></div></header>
+<main>
+<article>
+<div class="wrap story-intro">
+<div>
+<p class="kicker"><span class="zh" lang="zh-CN">王胤淇 · 北京航空航天大学 · 2026</span><span class="en" lang="en">Yinqi Wang · Beihang University · 2026</span></p>
+<h1><span class="zh" lang="zh-CN">京沪航线的燃油消耗<br>与备降油优化</span><span class="en" lang="en">Fuel burn and diversion planning between Beijing and Shanghai</span></h1>
+<p><span class="zh" lang="zh-CN">飞机需要为可能的备降带上燃油，但运输这些燃油本身也耗油。我想知道，能少烧多少燃油，以及雷雨迫使航班改选备降机场时，原计划还留有多少余量。</span><span class="en" lang="en">A plane burns fuel just to carry the fuel it might need for a diversion. I studied how much of that burn could be avoided and what happens when storms rule out the planned alternate airport.</span></p>
+</div>
+<img src="../media/fuel.webp" width="1480" height="740" alt="" fetchpriority="high">
+</div><div class="wrap story">
+<section id="model">
+<h2><span class="zh" lang="zh-CN">为什么实际油耗比计划高？</span><span class="en" lang="en">Why did flights burn more fuel than planned?</span></h2>
+<p><span class="zh" lang="zh-CN">我把快速存取记录器（QAR）采集的飞行数据与计算机飞行计划（CFP）逐班匹配。在北京首都和上海虹桥之间的 1,929 架次宽体航班中，平均每班计划消耗 10,719.6 千克，实际消耗 11,433.0 千克，相差 713.4 千克。</span><span class="en" lang="en">I matched quick access recorder (QAR) data to computerized flight plans (CFP) for 1,929 wide-body flights in both directions between Beijing Capital and Shanghai Hongqiao. Average recorded burn was 11,433.0 kg per flight, 713.4 kg above the plan of 10,719.6 kg.</span></p>
+<figure class="fleet">
+<figcaption><span class="zh" lang="zh-CN">各机型平均航段油耗（千克/班）</span><span class="en" lang="en">Mean trip fuel by aircraft type (kg per flight)</span></figcaption>
+<div class="key"><span><span class="zh" lang="zh-CN">计划</span><span class="en" lang="en">Planned</span></span><span><span class="zh" lang="zh-CN">实际</span><span class="en" lang="en">Recorded</span></span></div>
+<div class="fleet-row"><div>B777-300ER<small>n = 1,150</small></div><div><div class="barline plan"><span class="sr"><span class="zh" lang="zh-CN">计划</span><span class="en" lang="en">Planned</span></span><div><i style="width:90.894%"></i></div><b>11,816.2</b></div><div class="barline actual"><span class="sr"><span class="zh" lang="zh-CN">实际</span><span class="en" lang="en">Recorded</span></span><div><i style="width:98.188%"></i></div><b>12,764.5</b></div></div></div><div class="fleet-row"><div>A330<small>n = 250</small></div><div><div class="barline plan"><span class="sr"><span class="zh" lang="zh-CN">计划</span><span class="en" lang="en">Planned</span></span><div><i style="width:73.279%"></i></div><b>9,526.3</b></div><div class="barline actual"><span class="sr"><span class="zh" lang="zh-CN">实际</span><span class="en" lang="en">Recorded</span></span><div><i style="width:78.803%"></i></div><b>10,244.4</b></div></div></div><div class="fleet-row"><div>A350<small>n = 405</small></div><div><div class="barline plan"><span class="sr"><span class="zh" lang="zh-CN">计划</span><span class="en" lang="en">Planned</span></span><div><i style="width:68.632%"></i></div><b>8,922.2</b></div><div class="barline actual"><span class="sr"><span class="zh" lang="zh-CN">实际</span><span class="en" lang="en">Recorded</span></span><div><i style="width:70.450%"></i></div><b>9,158.5</b></div></div></div><div class="fleet-row"><div>B787-9<small>n = 124</small></div><div><div class="barline plan"><span class="sr"><span class="zh" lang="zh-CN">计划</span><span class="en" lang="en">Planned</span></span><div><i style="width:67.889%"></i></div><b>8,825.6</b></div><div class="barline actual"><span class="sr"><span class="zh" lang="zh-CN">实际</span><span class="en" lang="en">Recorded</span></span><div><i style="width:68.536%"></i></div><b>8,909.7</b></div></div></div>
+</figure>
+<p><span class="zh" lang="zh-CN">B777-300ER 平均比计划多烧约 948 千克，B787-9 则多烧约 84 千克。同一机型的飞行时长、巡航高度和各阶段用时也有差异。我把这些实际运行特征加入回归模型后，样本内 R² 从 <b>0.856 提高到 0.914</b>。这组比较解释了已飞航班的油耗差异，不能把 713.4 千克的计划偏差直接算成可以节省的燃油。</span><span class="en" lang="en">The gap averaged about 948 kg for the B777-300ER and 84 kg for the B787-9. Adding actual flight duration, cruise altitude and time in each flight phase raised in-sample R² <b>from 0.856 to 0.914</b>. This explains differences after the fact. The 713.4 kg gap is not an estimate of avoidable fuel burn.</span></p>
+</section><section id="carbon">
+<h2><span class="zh" lang="zh-CN">少带两吨油，究竟能少烧多少？</span><span class="en" lang="en">How much of the lighter load translates into savings?</span></h2>
+<p><span class="zh" lang="zh-CN">备降油是为可能改降其他机场准备的，正常落地时往往仍在油箱里。少带这部分油能减轻起飞重量。我用燃油携带成本模型（CTC）估算飞机减重后少烧的油，只把这部分换算成 CO₂ 减排量。</span><span class="en" lang="en">Alternate fuel is set aside for a possible diversion. Much of it may still be in the tanks at landing. I used a cost-to-carry (CTC) model to estimate how much less fuel a lighter aircraft burns. Only that reduction counts toward avoided CO₂.</span></p>
+<div class="scenario">
+<h3><span class="zh" lang="zh-CN">备降油预测区间对比</span><span class="en" lang="en">Compare prediction intervals</span></h3>
+<p><span class="zh" lang="zh-CN">切换预测区间，查看 365 架次有效仿真样本的单班平均值。</span><span class="en" lang="en">Choose a prediction interval to compare per-flight averages across 365 valid simulations.</span></p>
+<div class="options" role="group" aria-label="预测区间" data-en="Prediction interval"><button data-pi="90" aria-pressed="false"><span class="zh" lang="zh-CN">PI90</span><span class="en" lang="en">PI90</span></button><button data-pi="95" aria-pressed="true"><span class="zh" lang="zh-CN">PI95</span><span class="en" lang="en">PI95</span></button><button data-pi="99" aria-pressed="false"><span class="zh" lang="zh-CN">PI99</span><span class="en" lang="en">PI99</span></button></div>
+<dl class="outputs" aria-live="polite" aria-atomic="true"><div><dt><span class="zh" lang="zh-CN">少携带备降油</span><span class="en" lang="en">Less fuel carried</span></dt><dd><strong id="carried">2,077.3</strong> <small>kg</small></dd></div><div><dt><span class="zh" lang="zh-CN">少燃烧燃油</span><span class="en" lang="en">Fuel burn avoided</span></dt><dd><strong id="burn">163.5</strong> <small>kg</small></dd></div><div><dt><span class="zh" lang="zh-CN">减少 CO₂ 排放</span><span class="en" lang="en">CO₂ avoided</span></dt><dd><strong id="co2">516.5</strong> <small>kg</small></dd></div></dl>
+<p class="subnote"><span class="zh" lang="zh-CN">PI 后的数字表示预测区间的名义覆盖率。各项结果均与原飞行计划比较。</span><span class="en" lang="en">The number after PI denotes the nominal coverage of the prediction interval. Estimates are relative to the original plan.</span></p>
+</div>
+<p><span class="zh" lang="zh-CN">以 PI95 为例，平均每班少带 2,077.3 千克备降油，预计少烧 <b>163.5 千克</b>，相当于少排放 <b>516.5 千克 CO₂</b>。把区间从 PI90 放宽到 PI99，单班节油量仅相差 2.6 千克。更值得追问的是：如果原定的备降机场不能用了，剩余油量还够吗？</span><span class="en" lang="en">Under PI95, a 2,077.3 kg reduction in fuel carried translated to an estimated <b>163.5 kg less fuel burned</b> and <b>516.5 kg less CO₂</b> per flight. PI90 and PI99 differed by only 2.6 kg of fuel burn. The bigger question was what would happen if the original alternate became unavailable.</span></p>
+</section><section id="weather">
+<h2><span class="zh" lang="zh-CN">雷雨改变了哪些备降选择？</span><span class="en" lang="en">What changes when storms restrict diversions?</span></h2>
+<p><span class="zh" lang="zh-CN">我用一次强对流过程的雷达数据构建了 4,285 个情景，让 1,007 架次从北京首都飞往上海虹桥的航班逐一经历这些情景。每次从 24 个候选备降机场中重新筛选，比较改选前后的需油量。其中 42 架次缺少有效预测值，余下 965 架次与天气情景组成 4,135,025 组有效样本。</span><span class="en" lang="en">I paired 1,007 Beijing Capital to Shanghai Hongqiao flights with 4,285 scenarios derived from radar observations of a single severe storm event. I screened 24 possible alternates and compared fuel needs before and after reselection. After excluding 42 flights without usable predictions, the remaining 965 flights yielded 4,135,025 valid flight–scenario pairs.</span></p>
+
+<div class="scenario">
+<h3><span class="zh" lang="zh-CN">备降机场筛选规则</span><span class="en" lang="en">Alternate airport screening</span></h3>
+<p><span class="zh" lang="zh-CN">固定 50 公里的影响半径，比较三种筛选规则。</span><span class="en" lang="en">Compare three screening rules at a fixed radius of 50 km.</span></p>
+<div class="options" role="group" aria-label="气象筛选规则" data-en="Weather screening rule"><button data-storm="base" aria-pressed="false"><span class="zh" lang="zh-CN">仅排除不可用</span><span class="en" lang="en">Unavailable only</span></button><button data-storm="risk" aria-pressed="true"><span class="zh" lang="zh-CN">排除风险机场</span><span class="en" lang="en">Exclude at-risk</span></button><button data-storm="strict" aria-pressed="false"><span class="zh" lang="zh-CN">收紧风险阈值</span><span class="en" lang="en">Stricter threshold</span></button></div>
+<dl class="outputs" aria-live="polite" aria-atomic="true"><div><dt><span class="zh" lang="zh-CN">改选机场比例</span><span class="en" lang="en">Reselected</span></dt><dd><strong id="reselect">11.1</strong> <small>%</small></dd></div><div><dt><span class="zh" lang="zh-CN">平均额外需油</span><span class="en" lang="en">Mean extra fuel</span></dt><dd><strong id="extra">2.9</strong> <small>kg</small></dd></div><div><dt><span class="zh" lang="zh-CN">PI95 覆盖率</span><span class="en" lang="en">PI95 coverage</span></dt><dd><strong id="cover">99.7</strong> <small>%</small></dd></div></dl>
+<p id="rule" class="subnote" aria-live="polite"><span class="zh" lang="zh-CN">同时排除有风险但仍可用的机场，雷达强回波判定阈值为 12。</span><span class="en" lang="en">Exclude at-risk airports as well as unavailable ones. The radar core threshold is 12.</span></p>
+</div>
+<p><span class="zh" lang="zh-CN">PI95 覆盖率指原先的预测上限仍能覆盖改选后需油量的比例。把风险阈值从 12 降到 8 后，更多机场被排除，平均额外需油量从 <b>2.9 千克升至 401.0 千克</b>，覆盖率从 <b>99.7% 降至 73.8%</b>。</span><span class="en" lang="en">PI95 coverage measures how often the original upper bound still covers fuel needs after reselection. Lowering the risk threshold from 12 to 8 excluded more airports. Mean extra fuel rose <b>from 2.9 to 401.0 kg</b>, while coverage fell <b>from 99.7% to 73.8%</b>.</span></p>
+<p><span class="zh" lang="zh-CN">这次测试让我把判断重点放在“原来的备降机场是否还可选”。当雷雨让近处的备降机场退出候选名单时，就需要按新的机场重新评估油量裕度。这次天气事件能揭示这种机制，无法推断它全年出现的频率。</span><span class="en" lang="en">The key question is whether the original alternate remains an option. When storms rule out a nearby airport, the margin needs to be checked against the new destination. This event shows how the margin can change, not how often that happens over a year.</span></p>
+</section>
+<aside>
+<p><span class="zh" lang="zh-CN">数据说明：油耗模型与节油仿真分别取自项目分析报告表 4、5、11 和 24。强对流情景取自后续研究的表 4、6，两个风险阈值方案均采用表 6 的敏感性分析结果。</span><span class="en" lang="en">Data notes: the fuel model and savings simulation use Tables 4, 5, 11 and 24 of the project report. Weather scenarios use Tables 4 and 6 of the follow-up study. Both risk thresholds use the sensitivity analysis in Table 6.</span></p>
+</aside>
+</div></article></main>
+<footer><div class="wrap">
+<a class="return" href="../#projects"><svg aria-hidden="true" focusable="false" class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-set="icon icon-tabler icons-tabler-outline icon-tabler-arrow-left" > <path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M5 12l14 0" /> <path d="M5 12l6 6" /> <path d="M5 12l6 -6" /> </svg><span class="zh" lang="zh-CN">返回项目精选</span><span class="en" lang="en">Back to projects</span></a>
+<a class="top" href="#top"><span class="zh" lang="zh-CN">回到顶部</span><span class="en" lang="en">Back to top</span><svg aria-hidden="true" focusable="false" class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-set="icon icon-tabler icons-tabler-outline icon-tabler-arrow-up" > <path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M12 5l0 14" /> <path d="M18 11l-6 -6" /> <path d="M6 11l6 -6" /> </svg></a>
+</div></footer>
+</body>
+</html>

@@ -12,6 +12,7 @@ function languageURL() {
 languageURL();
 addEventListener('hashchange', languageURL);
 if (en) {
+  $('#fuel-link').href = 'fuel/?lang=en';
   document.title = 'Yinqi Wang · 王胤淇 | AI products & transport simulation';
   langLink.querySelector('span').textContent = '中文';
   langLink.hreflang = 'zh';
@@ -20,6 +21,7 @@ if (en) {
   $$('[data-en]').forEach(el => el.setAttribute('aria-label',el.dataset.en));
   $$('img[data-alt]').forEach(el => el.alt = el.dataset.alt);
 }
+if (choice === 'zh') $('#fuel-link').href = 'fuel/?lang=zh';
 const closeMenu = () => menu.setAttribute('aria-expanded','false');
 menu.onclick = () => menu.setAttribute('aria-expanded',menu.getAttribute('aria-expanded')!=='true');
 document.addEventListener('click',e => {if(!menu.contains(e.target)) closeMenu()});
@@ -81,7 +83,7 @@ function play(on){
   $('.play .en').textContent = on ? 'Stop simulation' : 'Play motion simulation';
 }
 $('.play').onclick=()=>play($('.play').getAttribute('aria-pressed')!=='true');
-$$('.open').forEach(btn=>btn.onclick=()=>{
+$$('.open[data-dialog]').forEach(btn=>btn.onclick=()=>{
   const d=document.getElementById(btn.dataset.dialog);
   d.querySelectorAll('img').forEach(img=>img.loading='eager');
   d.showModal();

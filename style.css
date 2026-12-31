@@ -76,6 +76,24 @@ html:lang(en) p{line-height:1.67}
 .projectheading svg{width:23px}
 .item:has(.open:hover) .projectheading{color:var(--accent)}
 .item p{max-width:33em}
+.fuel-feature .open{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:33px;margin-bottom:48px}
+.fuel-feature .art img{aspect-ratio:1.87}
+.fuel-teaser{padding:0 6px}
+.fuel-teaser h3{font-size:clamp(21px,1.88vw,27px);margin:12px 0;text-wrap:balance}
+.fuel-teaser .scope,.read-study{font-size:14px;color:var(--accent);font-weight:650}
+.read-study{display:inline-flex;align-items:center;gap:8px;margin-top:20px}
+.fuel-feature .open:hover h3{color:var(--accent)}
+@media(min-width:768px) and (max-width:1070px) {
+ .fuel-feature .open{gap:23px}
+ .fuel-teaser{padding:0}.fuel-teaser p{font-size:15px}
+ .fuel-teaser h3{margin:7px 0}
+ .read-study{margin-top:9px}
+}
+@media(max-width:767px) {
+ .fuel-feature .open{grid-template-columns:1fr;gap:17px;margin-bottom:32px}
+ .fuel-teaser{padding:0}.fuel-teaser h3{font-size:20px;margin:7px 0}
+ .read-study{margin-top:12px}
+}
 @media(prefers-reduced-motion:no-preference){
  html{scroll-behavior:smooth}
  .open img,.projectheading svg{transition:transform .35s ease}
