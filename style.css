@@ -21,7 +21,7 @@ header{z-index:5;position:sticky;top:0;border-bottom:1px solid var(--line);backg
 .navrow,.brand,nav,.tools,.cv,.contacts,.contacts a,.lang,.controls,.projectheading,.lead,.award-title,.picker,footer .wrap,.top,.affil,.source,.more,.bar,.play{display:flex;align-items:center}
 .navrow{height:var(--head);justify-content:space-between}
 .brand{font-size:20px;font-weight:800;letter-spacing:-.049em;gap:9px}
-.brand svg{width:32px;height:32px;stroke-width:3.2;color:var(--accent)}
+.brand img{width:40px;height:40px;border-radius:50%;flex:none;filter:none}
 nav{gap:clamp(18px,2.6vw,39px);font-size:15px;font-weight:550}
 nav a{padding-block:10px;white-space:nowrap}
 .tools{gap:24px;font-size:14px;font-weight:650}
@@ -179,7 +179,7 @@ dialog::backdrop{background:rgb(5 13 35 / .56)}
 }
 @media(max-width:767px){
  :root{--head:64px;--curve:10px}.wrap{width:min(89%,560px)}
- .brand{font-size:16px;gap:5px}.brand svg{width:24px;height:24px}.tools{gap:11px}
+ .brand{font-size:16px;gap:7px}.brand img{width:34px;height:34px}.tools{gap:11px}
  .tools .lang{font-size:14px}.lang svg{display:none}.cv{padding:8px 11px;font-size:13px;gap:5px}
  .menu{width:24px}
  .hero,.grid,.stories,.resume-grid{grid-template-columns:minmax(0,1fr)}
@@ -217,7 +217,7 @@ dialog::backdrop{background:rgb(5 13 35 / .56)}
  .contacts svg{font-size:15px}
 }
 @media(max-width:369px){
- .brand{font-size:14px}.brand svg{width:20px}.tools{gap:8px}
+ .brand{font-size:14px;gap:5px}.brand img{width:30px;height:30px}.tools{gap:8px}
  .tools .cv{font-size:11px}
  h1{gap:9px;font-size:38px}
  .contacts .git{margin-left:0}
